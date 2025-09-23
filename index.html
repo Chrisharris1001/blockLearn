@@ -13,7 +13,8 @@
     <header class="site-header">
         <div class="container header-inner">
             <a class="logo" href="#top">BlockLearn</a>
-            <nav class="nav">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+            <nav id="site-nav" class="nav">
                 <a href="#what">What</a>
                 <a href="#how">How</a>
                 <a href="#concepts">Concepts</a>
@@ -26,12 +27,17 @@
 
     <main id="top">
         <section class="hero">
-            <div class="container">
-                <h1>Learn Blockchain, the simple way</h1>
-                <p class="subtitle">A friendly, no‑jargon introduction to the ideas behind Bitcoin, Ethereum, and decentralized apps.</p>
-                <div class="cta-group">
-                    <a class="btn primary" href="#what">Start learning</a>
-                    <a class="btn" href="#resources">See resources</a>
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <h1>Learn Blockchain, the simple way</h1>
+                    <p class="subtitle">A friendly, no‑jargon introduction to the ideas behind Bitcoin, Ethereum, and decentralized apps.</p>
+                    <div class="cta-group">
+                        <a class="btn primary" href="#what">Start learning</a>
+                        <a class="btn" href="#resources">See resources</a>
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <img src="assets/Blockchain.png" alt="Blockchain concept illustration" />
                 </div>
             </div>
         </section>
@@ -87,19 +93,23 @@
             <div class="container">
                 <h2>Key concepts</h2>
                 <div class="grid">
-                    <div class="card">
+                    <div class="card with-art">
+                        <img class="card-art" src="assets/wallet.svg" alt="Stylized crypto wallet with a payment slot" />
                         <h3>Wallets & Keys</h3>
                         <p>A wallet stores your private key. The key proves ownership when you sign transactions.</p>
                     </div>
-                    <div class="card">
+                    <div class="card with-art">
+                        <img class="card-art" src="assets/contract.svg" alt="Smart contract document illustration" />
                         <h3>Smart Contracts</h3>
                         <p>Programs that run on the blockchain. They define rules and run exactly as written.</p>
                     </div>
-                    <div class="card">
+                    <div class="card with-art">
+                        <img class="card-art" src="assets/tokens.svg" alt="Overlapping blockchain tokens" />
                         <h3>Tokens</h3>
                         <p>Digital assets built on blockchains. They can represent currency, access, or items.</p>
                     </div>
-                    <div class="card">
+                    <div class="card with-art">
+                        <img class="card-art" src="assets/network.svg" alt="Network graph representing blockchain nodes" />
                         <h3>Networks</h3>
                         <p>Public chains like Bitcoin and Ethereum are open; testnets are safe places to practice.</p>
                     </div>
@@ -176,6 +186,23 @@
         alert('Thanks! We\'ll send lessons to ' + email + '.');
         this.reset();
     });
+    // Mobile nav toggle
+    (function(){
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function(){
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      // Close menu on nav link click (mobile)
+      nav.addEventListener('click', function(e){
+        if (e.target.tagName === 'A' && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
     </script>
 </body>
 </html>
