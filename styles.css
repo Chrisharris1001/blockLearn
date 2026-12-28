@@ -39,7 +39,7 @@ body {
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.2px; display: inline-flex; align-items: center; gap: 6px; }
-.logo-img { height: 20px; width: auto; max-height: 20px; max-width: none; object-fit: contain; display: block; }
+.logo-img { height: 28px; width: auto; max-height: 64px; max-width: none; object-fit: contain; display: block; }
 .logo-text { color: var(--text); }
 .nav a { color: var(--muted); margin-left: 18px; text-decoration: none; font-weight: 600; font-size: 14px; }
 .nav a:hover { color: var(--text); }
@@ -79,7 +79,7 @@ body {
 
 .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
 .card.with-art { padding-top: 12px; }
-.card-art { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 10px; }
+.card-art { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 10px; }
 .card h3 { margin-top: 0; }
 
 .checklist { padding-left: 18px; }
